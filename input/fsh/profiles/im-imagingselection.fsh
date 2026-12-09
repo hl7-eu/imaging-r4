@@ -5,7 +5,7 @@
 Profile: ImagingSelectionEuImaging
 Parent: $CrossVersion-R5-ImagingSelection-for-R4
 Title: "Basic-ImagingSelection: General"
-Description: "Basic resource holding cross-version extensions for Imaging Selection allowing ImagingSelection to be used in R4."
+Description: "Patient-scoped cross-version representation of imaging selection data from a study."
 * insert SetFmmAndStatusRule( 1, draft )
 * subject only Reference( $EuPatient )
 
@@ -20,7 +20,7 @@ Description: "Basic resource holding cross-version extensions for Imaging Select
 Profile: SrInstanceImagingSelectionEuImaging
 Parent: ImagingSelectionEuImaging
 Title: "Basic-ImagingSelection: DICOM SR Instance"
-Description: "Imaging Selection referring to a DICOM SR instance"
+Description: "DICOM SR instance identified by its SOP Instance UID."
 * insert SetFmmAndStatusRule( 1, draft )
 * modifierExtension 1..*
 

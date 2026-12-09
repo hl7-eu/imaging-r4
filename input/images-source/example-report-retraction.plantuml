@@ -1,0 +1,43 @@
+@startuml
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+    skinparam linetype ortho
+    hide empty members
+    hide circle
+
+    package "Shared structured-report resources" {
+        class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+        class Hospital <<Organization>> [[./Organization-OrganizationStructuredReport.html]]
+        class ImagingStudy <<ImagingStudy>> [[./ImagingStudy-ImagingStudyStructuredReport.html]]
+
+    }
+
+    package "Retraction" {
+        class RetractionReport <<DiagnosticReport>> [[./DiagnosticReport-ImagingReportRetractionExample.html]] {
+            status: entered-in-error
+        }
+        class RetractionComposition <<Composition>> [[./Composition-ImagingReportRetractionComposition.html]] {
+            status: entered-in-error
+            section[imagingstudy]: ImagingStudy
+
+        }
+    }
+
+    class PreviousReport <<document>> {
+        identifier: prior-document
+    }
+
+    note "All resources have Patient as subject." as SubjectNote
+    SubjectNote .. Patient
+
+
+    RetractionReport --> ImagingStudy: imagingStudy
+    RetractionReport --> RetractionComposition: extension[DiagnosticReportCompositionR5]
+
+    RetractionReport --> Hospital: performer
+    RetractionComposition --> Hospital: author
+
+
+    RetractionComposition ..> PreviousReport: relatesTo[replaced_document].\ntargetIdentifier
+
+@enduml

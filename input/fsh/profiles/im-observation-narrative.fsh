@@ -1,7 +1,7 @@
 Profile: ObservationNarrativeReport
 Parent: $EuObservation
 Title: "Observation: Narrative Report"
-Description: "Unstructured narrative text in an imaging report."
+Description: "Source narrative content of an imaging report."
 
 * insert SetFmmAndStatusRule( 1, draft )
 
@@ -23,24 +23,19 @@ Description: "Unstructured narrative text in an imaging report."
 * value[x] ^definition = "This element represents unstructured narrative text in an imaging report, 
 as it was entered by the reporting clinician or an automated system."
 //R5* value[x] only string or Attachment
-// * value[x] only string
-// * valueString.extension contains $rendering-xhtml-url named renderingXhtml 0..1 and 
-//   $rendering-markdown-url named renderingMarkdown 0..1 and 
-//   $CrossVersion-Observation.value named valueAttachment 0..1
-
 * value[x] only string
 * value[x] ^short = "Unstructured narrative imaging report as string"
 * value[x].extension contains $rendering-xhtml-url named renderingXhtml 0..1  and
   $rendering-markdown-url named renderingMarkdown 0..1
-  and $CrossVersion-Observation.value named valueAttachment 0..1
-* value[x].extension[valueAttachment] ^short = "Narrative report as an Attachment, conveyed via the R5 cross-version extension"
-* value[x].extension[valueAttachment].value[x] 1..1
-* value[x].extension[valueAttachment].value[x] only Attachment
+* extension contains $CrossVersion-Observation.value named valueAttachment 0..1
+* extension[valueAttachment] ^short = "Narrative report as an Attachment, conveyed via the R5 cross-version extension"
+* extension[valueAttachment].value[x] 1..1
+* extension[valueAttachment].value[x] only Attachment
 * value[x].extension[renderingXhtml] ^short = "XHTML rendering of the narrative value"
 * value[x].extension[renderingMarkdown] ^short = "Markdown rendering of the narrative value"
 
 
 Invariant: im-narrative-value-1
-Description: "Either the narrative value (valueString) or its Attachment cross-version extension (value.extension) SHALL be present."
+Description: "Either the narrative value (valueString) or its Attachment cross-version extension on Observation SHALL be present."
 Severity: #error
-Expression: "value.exists() or value.extension('http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.value').exists()"
+Expression: "value.exists() or extension('http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.value').exists()"
