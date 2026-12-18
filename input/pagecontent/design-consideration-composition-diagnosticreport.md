@@ -4,9 +4,9 @@ This guide is part of the HL7 EU suite of report related implementation guides t
 
 
 
-This implementation guide follows the approach taken by those specifications in that a Imaging Report is:
-* represented by one `DiagnosticReport` and and `Composition` resource.
-* the `DiagnosticReport` will always point to a `Composition` through a dedicated extension.
+This implementation guide follows the approach taken by those specifications in that an Imaging Report is:
+* A structured Imaging Report is represented by one `DiagnosticReport` and one `Composition` resource.
+* For structured reports, the `DiagnosticReport` points to a `Composition` through a dedicated extension.
 * the `Composition` can point to the `DiagnosticReport` through a dedicated extension, though this pattern is discouraged.
 * the referred Composition:
  * defines the report structure, often just a single section;
